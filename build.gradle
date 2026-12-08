@@ -1,0 +1,28 @@
+plugins {
+    id 'org.apache.grails.gradle.grails-web' version '7.2.4'
+}
+
+group = 'adblock'
+version = '0.1.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation platform('org.apache.grails:grails-bom:7.2.4')
+    implementation 'org.apache.grails:grails-core'
+    implementation 'org.apache.grails:grails-web-boot'
+    implementation 'org.apache.grails:grails-controllers'
+    implementation 'org.apache.grails:grails-url-mappings'
+    implementation 'org.apache.groovy:groovy-json'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+}
+
+tasks.register('exportExtension', JavaExec) {
+    group = 'build'
+    description = 'Regenerate the bundled Chrome manifest and filter assets.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'adblock.ExportExtension'
+    args layout.projectDirectory.dir('extension').asFile.absolutePath
+}
