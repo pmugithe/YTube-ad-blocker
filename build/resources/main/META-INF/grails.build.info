@@ -1,0 +1,6 @@
+# SOURCE_DATE_EPOCH = 1796601600
+
+info.app.version=0.1.0
+info.app.name=youtube-ad-blocker
+grails.env=production
+info.app.grailsVersion=7.2.4
